@@ -8,3 +8,5 @@ ok 16.5
 refus duree invalide
 ok 16.5
 refus duree invalide
+ok 16.5
+refus duree invalide

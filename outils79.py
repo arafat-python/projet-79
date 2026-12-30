@@ -7,12 +7,11 @@ class PuissanceRefusee(ValueError):
 
 
 class Borne():
-    
+
     def __init__(self, numero, puissance):
         self.numero = numero
         self.puissance = puissance
         self.occupee = False
-
 
     def brancher(self, demande):
         if self.occupee:
@@ -28,11 +27,10 @@ class Borne():
 
 
 class BorneRapide(Borne):
-    
+
     def __init__(self, numero, puissance, reseau):
         super(). __init__(numero, puissance)
         self.reseau = reseau
-
 
     def __str__(self):
         return (f"borne {self.numero} - {self.reseau} - {self.puissance} kW ")
@@ -53,12 +51,13 @@ def journaliser(fonction):
             return None
     return enveloppe
 
+
 @journaliser
 def cout(puissance, duree):
     if duree <= 0:
         raise ValueError("duree invalide")
     else:
-        resultat =(puissance * duree)/60
+        resultat = (puissance * duree) / 60
         return round(resultat, 2)
 
 
@@ -70,7 +69,7 @@ def sauver_bornes(nom_fichier, liste_bornes):
 
 
 def charger_bornes(nom_fichier):
-    with open (nom_fichier, "r") as fichier:
+    with open(nom_fichier, "r") as fichier:
         contenu = fichier.read()
         lignes = contenu.splitlines()
         for ligne in lignes:
@@ -79,25 +78,3 @@ def charger_bornes(nom_fichier):
             puissance = int(morceaux[1])
             borne = Borne(numero, puissance)
             yield borne
-
-
-
-    
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
-
-    
-
-    
